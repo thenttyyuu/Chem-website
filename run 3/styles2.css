@@ -1,0 +1,133 @@
+/* Base Styles */
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: #2c3e50;
+    color: #ffffff;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+header h1 { margin: 0; font-size: 2rem; }
+header p { margin: 0.5rem 0 0 0; opacity: 0.8; }
+
+/* Layout container */
+.app-container {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 1400px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    gap: 2rem;
+}
+
+/* Sidebar (Left) */
+.sidebar {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.element-cards-container {
+    display: flex;
+    gap: 1rem;
+}
+
+.element-card {
+    flex: 1;
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    text-align: center;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 2px solid transparent;
+}
+
+.blue-card { border-color: #3498db; }
+.green-card { border-color: #2ecc71; }
+
+.element-card h2 { margin: 0; font-size: 2.5rem; }
+.element-card p.name { margin: 0; font-weight: bold; }
+.element-card p.details { margin: 0.5rem 0 0 0; font-size: 0.9rem; color: #666; }
+.placeholder { color: #aaa; font-style: italic; }
+
+/* Comparison Card */
+.comparison-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.comparison-card.hidden { display: none; }
+.comparison-card h3 { margin-top: 0; text-align: center; border-bottom: 2px solid #ecf0f1; padding-bottom: 0.5rem;}
+
+.stat-group { margin-bottom: 1.2rem; }
+.stat-header { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 0.3rem; font-weight: bold;}
+
+/* Horizontal Comparison Bar */
+.bar-container {
+    display: flex;
+    height: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #ecf0f1;
+}
+
+.bar-blue { background-color: #3498db; transition: width 0.3s ease; display: flex; align-items: center; justify-content: flex-start; padding-left: 5px; color: white; font-size: 0.75rem;}
+.bar-green { background-color: #2ecc71; transition: width 0.3s ease; display: flex; align-items: center; justify-content: flex-end; padding-right: 5px; color: white; font-size: 0.75rem;}
+
+/* Periodic Table Grid (Right) */
+.table-section {
+    flex: 3;
+    min-width: 600px;
+}
+
+.periodic-table {
+    display: grid;
+    grid-template-columns: repeat(18, 1fr);
+    gap: 4px;
+}
+
+.element {
+    background: #fff;
+    border: 2px solid #bdc3c7;
+    border-radius: 4px;
+    padding: 0.5rem 0.2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+    position: relative;
+}
+
+.element:hover { border-color: #7f8c8d; box-shadow: 0 2px 5px rgba(0,0,0,0.2); z-index: 10; }
+
+.element .number { font-size: 0.7rem; position: absolute; top: 2px; left: 4px; color: #7f8c8d; }
+.element .symbol { font-size: 1.2rem; font-weight: bold; margin-top: 8px; }
+
+/* Selection States */
+.element.selected-blue {
+    background-color: #e3f2fd;
+    border-color: #3498db;
+    box-shadow: 0 0 10px rgba(52, 152, 219, 0.5);
+}
+
+.element.selected-green {
+    background-color: #e8f8f5;
+    border-color: #2ecc71;
+    box-shadow: 0 0 10px rgba(46, 204, 113, 0.5);
+}

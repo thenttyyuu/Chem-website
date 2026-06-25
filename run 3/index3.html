@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Periodic Trends</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>Interactive Periodic Trends</h1>
+        <p>Select two elements to compare their properties.</p>
+    </header>
+
+    <main class="app-container">
+        <aside class="sidebar">
+            <div class="element-cards-container">
+                <div id="card-blue" class="element-card blue-card">
+                    <p class="placeholder">Select Element 1</p>
+                </div>
+                <div id="card-green" class="element-card green-card">
+                    <p class="placeholder">Select Element 2</p>
+                </div>
+            </div>
+
+            <div id="comparison-card" class="comparison-card hidden">
+                <h3>Trend Comparison</h3>
+                <div id="comparison-content"></div>
+            </div>
+        </aside>
+
+        <section class="table-section">
+            <div id="periodic-table" class="periodic-table">
+                </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
