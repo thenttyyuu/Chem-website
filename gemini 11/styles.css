@@ -1,0 +1,285 @@
+/* Base Styles */
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f8f5; /* Subtle green tint to background */
+    color: #333;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* Green to Dark Green Gradient Header */
+header {
+    background: linear-gradient(135deg, #2ecc71, #145a32); 
+    color: #ffffff;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+}
+
+header h1 { margin: 0; font-size: 2.2rem; }
+header p { margin: 0.5rem 0 0 0; opacity: 0.9; }
+
+/* Vertically Stacked Main Container */
+.app-container {
+    max-width: 1400px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem; 
+}
+
+/* =========================================
+   TOP SECTION: Trend Explanations (2x2 Grid)
+   ========================================= */
+.trend-explanations {
+    width: 100%;
+}
+
+.section-title {
+    margin-top: 0;
+    color: #145a32;
+    border-bottom: 2px solid #2ecc71;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* 2x2 Grid Layout for Accordions */
+.trend-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    align-items: start; 
+}
+
+@media (max-width: 900px) {
+    .trend-grid { grid-template-columns: 1fr; }
+}
+
+.accordion-item {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    border: 1px solid #d4efdf; 
+    border-top: 4px solid #2ecc71; 
+    overflow: hidden;
+}
+
+.accordion-header {
+    width: 100%;
+    text-align: left;
+    padding: 1.2rem;
+    cursor: pointer;
+    background-color: #ffffff;
+    border: none;
+    outline: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.2s;
+}
+
+.accordion-header h3 {
+    margin: 0;
+    color: #145a32;
+    font-size: 1.25rem;
+}
+
+.accordion-header .icon {
+    color: #27ae60;
+    font-size: 0.9rem;
+}
+
+.accordion-header:hover { background-color: #f9fdfa; }
+.accordion-header.active { background-color: #eafaf1; border-bottom: 1px solid #d4efdf;}
+
+/* Grid hack for smooth, slow dropdown height animation */
+.accordion-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.7s ease; 
+}
+.accordion-content.open { grid-template-rows: 1fr; }
+
+.accordion-inner {
+    overflow: hidden;
+    padding: 0 1.5rem;
+}
+.accordion-content.open .accordion-inner { padding: 1.5rem; }
+.accordion-inner p { margin-top: 0.5rem; margin-bottom: 0.5rem;}
+.accordion-inner strong { color: #1e8449; }
+
+/* Subtler ENC Highlight */
+.enc-highlight {
+    background-color: #eafaf1; 
+    color: #145a32; 
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.example-box {
+    background-color: #f9fdfa;
+    border-left: 3px solid #27ae60;
+    padding: 1rem;
+    margin-top: 1rem;
+    margin-bottom: 0;
+    border-radius: 0 4px 4px 0;
+    font-size: 0.95rem;
+}
+
+/* =========================================
+   MIDDLE SECTION: Periodic Table
+   ========================================= */
+.table-section {
+    width: 100%;
+    border-top: 2px dashed #abebc6;
+    padding-top: 1.5rem;
+}
+
+.periodic-table {
+    display: grid;
+    grid-template-columns: repeat(18, 1fr);
+    gap: 4px;
+}
+
+.element {
+    background: #fff;
+    border: 2px solid #d4efdf;
+    border-radius: 4px;
+    padding: 0.5rem 0.2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+    position: relative;
+    min-height: 45px;
+}
+
+.element:hover { border-color: #7dcea0; box-shadow: 0 2px 5px rgba(0,0,0,0.1); z-index: 10; }
+.element .number { font-size: 0.7rem; position: absolute; top: 2px; left: 4px; color: #7f8c8d; }
+.element .symbol { font-size: 1.2rem; font-weight: bold; margin-top: 8px; color: #2c3e50; }
+
+/* Selection Highlights: Blue & Green (Contrasting with theme) */
+.element.selected-el1 {
+    background-color: #e3f2fd;
+    border-color: #3498db; /* Blue */
+    box-shadow: 0 0 10px rgba(52, 152, 219, 0.4);
+}
+.element.selected-el2 {
+    background-color: #e8f8f5;
+    border-color: #2ecc71; /* Green */
+    box-shadow: 0 0 10px rgba(46, 204, 113, 0.4);
+}
+
+/* =========================================
+   BOTTOM SECTION: Cards & Comparison
+   ========================================= */
+.bottom-section {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    align-items: stretch; /* Keeps containers identical height */
+}
+
+/* Reduced width horizontally for Element selection cards further */
+.element-cards-container {
+    flex: 0 0 240px; /* Made even smaller horizontally */
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.element-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    text-align: center;
+    min-height: 140px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 2px solid transparent;
+}
+
+.element-stats {
+    text-align: left;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: #555;
+    display: inline-block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.el1-card { border-color: #3498db; }
+.el2-card { border-color: #2ecc71; }
+.placeholder { color: #aaa; font-style: italic; font-size: 0.95rem; margin: 0; }
+
+.comparison-card {
+    flex: 1; /* Takes up remaining space */
+    min-width: 400px;
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    border-top: 4px solid #145a32;
+    display: flex;
+    flex-direction: column;
+}
+
+.comparison-title { margin-top: 0; text-align: center; border-bottom: 2px solid #eafaf1; padding-bottom: 0.5rem; color: #145a32; margin-bottom: 1.5rem;}
+
+/* Charts Section */
+#comparison-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1; 
+}
+
+.bar-chart-section { 
+    display: flex;
+    flex-direction: column;
+    flex: 1; 
+}
+
+/* Adjusted spacing to leave room for the two summary text lines below */
+.stat-group { 
+    margin-bottom: 1.3rem; 
+}
+
+.stat-group:last-child {
+    margin-bottom: 0.5rem;
+}
+
+.stat-header { display: flex; justify-content: space-between; font-size: 0.95rem; margin-bottom: 0.4rem; font-weight: bold;}
+.stat-el1 { color: #2980b9; font-weight: bold;} /* Blue Text */
+.stat-el2 { color: #27ae60; font-weight: bold;} /* Green Text */
+
+.bar-container {
+    display: flex;
+    height: 22px;
+    border-radius: 11px;
+    overflow: hidden;
+    background-color: #ecf0f1;
+}
+
+.bar-el1 { background-color: #3498db; transition: width 1s ease-in-out; }
+.bar-el2 { background-color: #2ecc71; transition: width 1s ease-in-out; }
+
+/* The two summary lines below the bars */
+.summary-lines {
+    border-top: 2px dashed #abebc6;
+    padding-top: 1rem;
+    margin-top: 1rem;
+    text-align: center;
+}
+
+.summary-lines p {
+    margin: 0.4rem 0;
+    font-size: 0.95rem;
+    color: #145a32;
+}

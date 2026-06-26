@@ -1,0 +1,213 @@
+/* Base Styles */
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+header {
+    background-color: #2c3e50;
+    color: #ffffff;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+header h1 { margin: 0; font-size: 2rem; }
+header p { margin: 0.5rem 0 0 0; opacity: 0.8; }
+
+/* Vertically Stacked Main Container */
+.app-container {
+    max-width: 1400px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem; /* Space between the 3 main sections */
+}
+
+/* =========================================
+   TOP SECTION: Trend Explanations
+   ========================================= */
+.trend-explanations {
+    width: 100%;
+}
+
+.trend-explanations h2 {
+    margin-top: 0;
+    color: #2c3e50;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.accordion-item {
+    background: #fff;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    border: 1px solid #ecf0f1;
+    border-left: 5px solid #3498db;
+    overflow: hidden;
+}
+
+.accordion-header {
+    width: 100%;
+    text-align: left;
+    padding: 1.2rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #2c3e50;
+    cursor: pointer;
+    background-color: #fcfcfc;
+    border: none;
+    outline: none;
+    transition: background-color 0.2s;
+}
+
+.accordion-header:hover { background-color: #f1f2f6; }
+.accordion-header.active { background-color: #eaf2f8; border-bottom: 1px solid #ecf0f1;}
+
+/* Grid hack for smooth, slow dropdown height animation */
+.accordion-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.7s ease; /* Slow transition */
+}
+.accordion-content.open { grid-template-rows: 1fr; }
+
+.accordion-inner {
+    overflow: hidden;
+    padding: 0 1.5rem;
+}
+.accordion-content.open .accordion-inner { padding: 1.5rem; }
+.accordion-inner p { margin-top: 0.5rem; margin-bottom: 0.5rem;}
+.accordion-inner strong { color: #2980b9; }
+
+.example-box {
+    background-color: #f8f9fa;
+    border-left: 3px solid #f39c12;
+    padding: 1rem;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: 0 4px 4px 0;
+    font-size: 0.95rem;
+}
+
+/* =========================================
+   MIDDLE SECTION: Periodic Table
+   ========================================= */
+.table-section {
+    width: 100%;
+    border-top: 2px dashed #bdc3c7;
+    padding-top: 1.5rem;
+}
+
+.periodic-table {
+    display: grid;
+    grid-template-columns: repeat(18, 1fr);
+    gap: 4px;
+}
+
+.element {
+    background: #fff;
+    border: 2px solid #bdc3c7;
+    border-radius: 4px;
+    padding: 0.5rem 0.2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+    position: relative;
+    min-height: 45px;
+}
+
+.element:hover { border-color: #7f8c8d; box-shadow: 0 2px 5px rgba(0,0,0,0.2); z-index: 10; }
+.element .number { font-size: 0.7rem; position: absolute; top: 2px; left: 4px; color: #7f8c8d; }
+.element .symbol { font-size: 1.2rem; font-weight: bold; margin-top: 8px; }
+
+/* Selection Highlights */
+.element.selected-blue {
+    background-color: #e3f2fd;
+    border-color: #3498db;
+    box-shadow: 0 0 10px rgba(52, 152, 219, 0.5);
+}
+.element.selected-green {
+    background-color: #e8f8f5;
+    border-color: #2ecc71;
+    box-shadow: 0 0 10px rgba(46, 204, 113, 0.5);
+}
+
+/* =========================================
+   BOTTOM SECTION: Cards & Comparison
+   ========================================= */
+.bottom-section {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.element-cards-container {
+    flex: 1;
+    min-width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.element-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    text-align: center;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 2px solid transparent;
+}
+
+.blue-card { border-color: #3498db; }
+.green-card { border-color: #2ecc71; }
+.element-card h2 { margin: 0; font-size: 2.5rem; }
+.element-card p.name { margin: 0; font-weight: bold; }
+.element-card p.details { margin: 0.5rem 0 0 0; font-size: 0.9rem; color: #666; }
+.placeholder { color: #aaa; font-style: italic; }
+
+.comparison-card {
+    flex: 2;
+    min-width: 400px;
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.comparison-card.hidden { display: none; }
+.comparison-card h3 { margin-top: 0; text-align: center; border-bottom: 2px solid #ecf0f1; padding-bottom: 0.5rem;}
+.stat-group { margin-bottom: 1.2rem; }
+.stat-header { display: flex; justify-content: space-between; font-size: 0.95rem; margin-bottom: 0.4rem; font-weight: bold;}
+
+/* Comparison Bars with slow 1-second CSS Transition */
+.bar-container {
+    display: flex;
+    height: 22px;
+    border-radius: 11px;
+    overflow: hidden;
+    background-color: #ecf0f1;
+}
+
+.bar-blue { 
+    background-color: #3498db; 
+    transition: width 1s ease-in-out; 
+}
+.bar-green { 
+    background-color: #2ecc71; 
+    transition: width 1s ease-in-out; 
+}

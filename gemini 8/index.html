@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trends in the Periodic Table</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>Trends in the Periodic Table</h1>
+        <p>Read the explanations below, then select two elements on the table to compare their properties.</p>
+    </header>
+
+    <main class="app-container">
+        
+        <section class="trend-explanations">
+            <h2 class="section-title">Why Do These Trends Happen?</h2>
+
+            <div class="trend-grid">
+                
+                <div class="accordion-item trend-card">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3>Atomic Radius</h3>
+                        <span class="icon">▼</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner">
+                            <p><strong>Definition:</strong> Half the distance between the nuclei of identical adjacent atoms.</p>
+                            <p><strong>Why it happens:</strong> The distance between the nucleus and the valence electrons depends on the number of electron shells and the <mark class="enc-highlight">Effective Nuclear Charge (ENC)</mark> pulling them inward.</p>
+                            <p><strong>When going down a group:</strong> A new electron shell is added. The valence electrons are physically further from the nucleus, and inner core electrons shield them from the nucleus's pull, making the atom larger.</p>
+                            <p><strong>When going across a period:</strong> Electrons are added to the same shell, while positive protons are added to the nucleus. This increases the <mark class="enc-highlight">Effective Nuclear Charge (ENC)</mark>, which pulls the negative electron cloud closer to the nucleus, shrinking the radius.</p>
+                            <div class="example-box">
+                                <strong>Example:</strong> Lithium (Li) vs. Fluorine (F). F has a higher <mark class="enc-highlight">ENC</mark> (9 protons) than Li (3 protons) acting on the same energy level. This stronger pull makes Fluorine's atomic radius significantly smaller than Lithium's.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item trend-card">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3>Ionization Energy (IE)</h3>
+                        <span class="icon">▼</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner">
+                            <p><strong>Definition:</strong> The energy required to remove an electron from a neutral atom in its gaseous state.</p>
+                            <p><strong>Why it happens:</strong> The positive nucleus attracts negative electrons. The closer and more tightly held the electron is to the nucleus, the harder it is to remove, requiring more energy.</p>
+                            <p><strong>When going down a group:</strong> Valence electrons are in higher shells (further away) and highly shielded by core electrons. The nuclear pull on the outer electrons is weaker, so it takes less energy to remove one.</p>
+                            <p><strong>When going across a period:</strong> The atom is smaller and the <mark class="enc-highlight">Effective Nuclear Charge (ENC)</mark> increases. The positive nucleus holds the valence electrons very tightly, so it takes a massive amount of energy to remove one.</p>
+                            <div class="example-box">
+                                <strong>Example:</strong> Sodium (Na) vs. Chlorine (Cl). Cl has a much higher <mark class="enc-highlight">ENC</mark> than Na. Because it holds its electrons so tightly, it takes far more energy to strip an electron from Chlorine than from Sodium.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item trend-card">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3>Electron Affinity (EA)</h3>
+                        <span class="icon">▼</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner">
+                            <p><strong>Definition:</strong> The energy released when a neutral atom gains an electron.</p>
+                            <p><strong>Why it happens:</strong> A positively charged nucleus naturally attracts incoming negatively charged electrons. If an electron can get close to a nucleus with a high <mark class="enc-highlight">ENC</mark>, a lot of energy is released. <em>Exception: Noble Gases have a full, stable valence shell (octet), so they do not want to gain electrons, giving them an EA of zero.</em></p>
+                            <p><strong>When going down a group:</strong> Because Atomic Radius increases, an incoming electron must enter a shell much further from the nucleus. Because it is physically further away and heavily shielded by core electrons, the attractive force from the nucleus is weaker, meaning less energy is released.</p>
+                            <p><strong>When going across a period:</strong> The Atomic Radius decreases and <mark class="enc-highlight">ENC</mark> increases. The incoming electron can get closer to a highly positive nucleus, feeling a much stronger attractive pull, and releasing more energy upon entering.</p>
+                            <div class="example-box">
+                                <strong>Example:</strong> Oxygen (O) vs. Sulfur (S). Oxygen's valence shell is physically closer to its nucleus. This shorter distance gives it a stronger attractive pull on a new incoming electron, releasing more energy than Sulfur.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item trend-card">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3>Electronegativity (EN)</h3>
+                        <span class="icon">▼</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner">
+                            <p><strong>Definition:</strong> A measure of an atom's ability to attract shared bonding electrons toward itself.</p>
+                            <p><strong>Why it happens:</strong> Because protons are positive, they naturally attract negative electrons. When an atom has more protons acting on the same energy level (higher <mark class="enc-highlight">ENC</mark>), it pulls shared bonding electrons much closer to itself. <em>Exception: Noble Gases typically do not form chemical bonds, so they are not assigned electronegativity values.</em></p>
+                            <p><strong>When going down a group:</strong> The atomic radius is large. The positive nucleus is buried deep beneath shielding layers of core electrons and is physically further away, meaning it cannot pull very hard on shared electrons.</p>
+                            <p><strong>When going across a period:</strong> Atoms are smaller and have a higher <mark class="enc-highlight">Effective Nuclear Charge (ENC)</mark>. The positive protons in the nucleus are very close to the shared bonding electrons and pull them strongly.</p>
+                            <div class="example-box">
+                                <strong>Example:</strong> Carbon (C) vs. Fluorine (F). Fluorine's higher <mark class="enc-highlight">ENC</mark> pulls shared electrons towards itself much more powerfully than Carbon does.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="table-section">
+            <div id="periodic-table" class="periodic-table">
+                </div>
+        </section>
+
+        <section class="bottom-section">
+            <div class="element-cards-container">
+                <div id="card-el1" class="element-card el1-card">
+                    <p class="placeholder">Select Element 1</p>
+                </div>
+                <div id="card-el2" class="element-card el2-card">
+                    <p class="placeholder">Select Element 2</p>
+                </div>
+            </div>
+
+            <div id="comparison-card" class="comparison-card">
+                <h3 class="comparison-title">Trend Comparison</h3>
+                <div id="comparison-content">
+                    <p class="placeholder" style="text-align: center; margin-top: 2rem;">Select two elements to see their comparison here.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const elementsData = [
+            { n: 1, sym: 'H', name: 'Hydrogen', col: 1, row: 1, mass: 1.008, rad: 53, ie: 1312, ea: 73, en: 2.2 },
+            { n: 2, sym: 'He', name: 'Helium', col: 18, row: 1, mass: 4.002, rad: 31, ie: 2372, ea: 0, en: 0 },
+            { n: 3, sym: 'Li', name: 'Lithium', col: 1, row: 2, mass: 6.94, rad: 167, ie: 520, ea: 60, en: 0.98 },
+            { n: 4, sym: 'Be', name: 'Beryllium', col: 2, row: 2, mass: 9.012, rad: 112, ie: 899, ea: 0, en: 1.57 },
+            { n: 5, sym: 'B', name: 'Boron', col: 13, row: 2, mass: 10.81, rad: 87, ie: 801, ea: 27, en: 2.04 },
+            { n: 6, sym: 'C', name: 'Carbon', col: 14, row: 2, mass: 12.011, rad: 67, ie: 1086, ea: 122, en: 2.55 },
+            { n: 7, sym: 'N', name: 'Nitrogen', col: 15, row: 2, mass: 14.007, rad: 56, ie: 1402, ea: 7, en: 3.04 },
+            { n: 8, sym: 'O', name: 'Oxygen', col: 16, row: 2, mass: 15.999, rad: 48, ie: 1314, ea: 141, en: 3.44 },
+            { n: 9, sym: 'F', name: 'Fluorine', col: 17, row: 2, mass: 18.998, rad: 42, ie: 1681, ea: 328, en: 3.98 },
+            { n: 10, sym: 'Ne', name: 'Neon', col: 18, row: 2, mass: 20.180, rad: 38, ie: 2081, ea: 0, en: 0 },
+            { n: 11, sym: 'Na', name: 'Sodium', col: 1, row: 3, mass: 22.990, rad: 190, ie: 496, ea: 53, en: 0.93 },
+            { n: 12, sym: 'Mg', name: 'Magnesium', col: 2, row: 3, mass: 24.305, rad: 145, ie: 738, ea: 0, en: 1.31 },
+            { n: 13, sym: 'Al', name: 'Aluminum', col: 13, row: 3, mass: 26.982, rad: 118, ie: 578, ea: 43, en: 1.61 },
+            { n: 14, sym: 'Si', name: 'Silicon', col: 14, row: 3, mass: 28.085, rad: 111, ie: 786, ea: 134, en: 1.9 },
+            { n: 15, sym: 'P', name: 'Phosphorus', col: 15, row: 3, mass: 30.974, rad: 98, ie: 1012, ea: 72, en: 2.19 },
+            { n: 16, sym: 'S', name: 'Sulfur', col: 16, row: 3, mass: 32.06, rad: 88, ie: 1000, ea: 200, en: 2.58 },
+            { n: 17, sym: 'Cl', name: 'Chlorine', col: 17, row: 3, mass: 35.45, rad: 79, ie: 1251, ea: 349, en: 3.16 },
+            { n: 18, sym: 'Ar', name: 'Argon', col: 18, row: 3, mass: 39.948, rad: 71, ie: 1521, ea: 0, en: 0 },
+            { n: 19, sym: 'K', name: 'Potassium', col: 1, row: 4, mass: 39.098, rad: 243, ie: 419, ea: 48, en: 0.82 },
+            { n: 20, sym: 'Ca', name: 'Calcium', col: 2, row: 4, mass: 40.078, rad: 194, ie: 590, ea: 2, en: 1.0 },
+            { n: 21, sym: 'Sc', name: 'Scandium', col: 3, row: 4, mass: 44.956, rad: 184, ie: 633, ea: 18, en: 1.36 },
+            { n: 22, sym: 'Ti', name: 'Titanium', col: 4, row: 4, mass: 47.867, rad: 176, ie: 659, ea: 8, en: 1.54 },
+            { n: 23, sym: 'V', name: 'Vanadium', col: 5, row: 4, mass: 50.942, rad: 171, ie: 651, ea: 51, en: 1.63 },
+            { n: 24, sym: 'Cr', name: 'Chromium', col: 6, row: 4, mass: 51.996, rad: 166, ie: 653, ea: 64, en: 1.66 },
+            { n: 25, sym: 'Mn', name: 'Manganese', col: 7, row: 4, mass: 54.938, rad: 161, ie: 717, ea: 0, en: 1.55 },
+            { n: 26, sym: 'Fe', name: 'Iron', col: 8, row: 4, mass: 55.845, rad: 156, ie: 762, ea: 16, en: 1.83 },
+            { n: 27, sym: 'Co', name: 'Cobalt', col: 9, row: 4, mass: 58.933, rad: 152, ie: 760, ea: 64, en: 1.88 },
+            { n: 28, sym: 'Ni', name: 'Nickel', col: 10, row: 4, mass: 58.693, rad: 149, ie: 737, ea: 112, en: 1.91 },
+            { n: 29, sym: 'Cu', name: 'Copper', col: 11, row: 4, mass: 63.546, rad: 145, ie: 745, ea: 118, en: 1.9 },
+            { n: 30, sym: 'Zn', name: 'Zinc', col: 12, row: 4, mass: 65.38, rad: 142, ie: 906, ea: 0, en: 1.65 },
+            { n: 31, sym: 'Ga', name: 'Gallium', col: 13, row: 4, mass: 69.723, rad: 136, ie: 579, ea: 29, en: 1.81 },
+            { n: 32, sym: 'Ge', name: 'Germanium', col: 14, row: 4, mass: 72.630, rad: 125, ie: 762, ea: 119, en: 2.01 },
+            { n: 33, sym: 'As', name: 'Arsenic', col: 15, row: 4, mass: 74.922, rad: 114, ie: 947, ea: 78, en: 2.18 },
+            { n: 34, sym: 'Se', name: 'Selenium', col: 16, row: 4, mass: 78.971, rad: 103, ie: 941, ea: 195, en: 2.55 },
+            { n: 35, sym: 'Br', name: 'Bromine', col: 17, row: 4, mass: 79.904, rad: 94, ie: 1140, ea: 325, en: 2.96 },
+            { n: 36, sym: 'Kr', name: 'Krypton', col: 18, row: 4, mass: 83.798, rad: 88, ie: 1351, ea: 0, en: 3.0 }
+        ];
+
+        let element1 = null;
+        let element2 = null;
+        let currentTurn = 1;
+
+        const tableContainer = document.getElementById('periodic-table');
+        const cardEl1 = document.getElementById('card-el1');
+        const cardEl2 = document.getElementById('card-el2');
+        const compContent = document.getElementById('comparison-content');
+
+        // Accordion toggle logic
+        function toggleAccordion(btn) {
+            const content = btn.nextElementSibling;
+            content.classList.toggle('open');
+            btn.classList.toggle('active');
+            
+            const icon = btn.querySelector('.icon');
+            if (content.classList.contains('open')) {
+                icon.textContent = '▲';
+            } else {
+                icon.textContent = '▼';
+            }
+        }
+
+        // Initialize Table
+        function buildTable() {
+            elementsData.forEach(el => {
+                const div = document.createElement('div');
+                div.className = 'element';
+                div.style.gridColumn = el.col;
+                div.style.gridRow = el.row;
+                div.innerHTML = `
+                    <span class="number">${el.n}</span>
+                    <div class="symbol">${el.sym}</div>
+                `;
+                div.addEventListener('click', () => handleElementClick(el, div));
+                tableContainer.appendChild(div);
+            });
+        }
+
+        // Handle element clicks
+        function handleElementClick(elData, domNode) {
+            if (currentTurn === 1) {
+                element1 = elData;
+                clearHighlight('selected-el1');
+                domNode.classList.add('selected-el1');
+                updateCard(cardEl1, element1);
+                currentTurn = 2;
+            } else {
+                element2 = elData;
+                clearHighlight('selected-el2');
+                domNode.classList.add('selected-el2');
+                updateCard(cardEl2, element2);
+                currentTurn = 1;
+            }
+
+            if (element1 && element2) {
+                renderComparison();
+            }
+        }
+
+        function clearHighlight(className) {
+            const existing = document.querySelector(`.${className}`);
+            if (existing) existing.classList.remove(className);
+        }
+
+        function updateCard(cardElement, data) {
+            // Calculating neutrons (Mass rounded to nearest integer - protons)
+            const neutrons = Math.round(data.mass) - data.n;
+
+            cardElement.innerHTML = `
+                <h2 style="margin: 0; font-size: 2.2rem; color: #2c3e50;">${data.sym}</h2>
+                <p class="name" style="margin: 0; font-weight: bold;">${data.name}</p>
+                
+                <div class="element-stats">
+                    <strong>Atomic weight:</strong> ${data.mass}<br>
+                    <strong>Atomic number:</strong> ${data.n}<br>
+                    <strong>Electrons:</strong> ${data.n}<br>
+                    <strong>Protons:</strong> ${data.n}<br>
+                    <strong>Neutrons:</strong> ${neutrons}
+                </div>
+            `;
+        }
+
+        // Calculate and animate comparison bars
+        function renderComparison() {
+            // Build the HTML with initial widths set to 50/50 for animation
+            compContent.innerHTML = `
+                ${createBarHTML('Atomic Radius (pm)', element1.rad, element2.rad, 'rad', element1.sym, element2.sym)}
+                ${createBarHTML('Ionization Energy (kJ/mol)', element1.ie, element2.ie, 'ie', element1.sym, element2.sym)}
+                ${createBarHTML('Electron Affinity (kJ/mol)', element1.ea, element2.ea, 'ea', element1.sym, element2.sym)}
+                ${createBarHTML('Electronegativity', element1.en, element2.en, 'en', element1.sym, element2.sym)}
+            `;
+
+            const radPct = calculatePct(element1.rad, element2.rad);
+            const iePct = calculatePct(element1.ie, element2.ie);
+            const eaPct = calculatePct(element1.ea, element2.ea);
+            const enPct = calculatePct(element1.en, element2.en);
+
+            setTimeout(() => {
+                document.getElementById('rad-el1').style.width = radPct.pct1 + '%';
+                document.getElementById('rad-el2').style.width = radPct.pct2 + '%';
+                
+                document.getElementById('ie-el1').style.width = iePct.pct1 + '%';
+                document.getElementById('ie-el2').style.width = iePct.pct2 + '%';
+                
+                document.getElementById('ea-el1').style.width = eaPct.pct1 + '%';
+                document.getElementById('ea-el2').style.width = eaPct.pct2 + '%';
+                
+                document.getElementById('en-el1').style.width = enPct.pct1 + '%';
+                document.getElementById('en-el2').style.width = enPct.pct2 + '%';
+            }, 50); 
+        }
+
+        function createBarHTML(title, val1, val2, idPrefix, sym1, sym2) {
+            // Updated string formatting to include spaces: "[sym] : [val]"
+            return `
+                <div class="stat-group">
+                    <div class="stat-header">
+                        <span class="stat-el1">${sym1} : ${val1}</span>
+                        <span>${title}</span>
+                        <span class="stat-el2">${val2} : ${sym2}</span>
+                    </div>
+                    <div class="bar-container">
+                        <div class="bar-el1" id="${idPrefix}-el1" style="width: 50%"></div>
+                        <div class="bar-el2" id="${idPrefix}-el2" style="width: 50%"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function calculatePct(val1, val2) {
+            const v1 = Number(val1) || 0;
+            const v2 = Number(val2) || 0;
+            const total = v1 + v2;
+            
+            if (total === 0) return { pct1: 50, pct2: 50 };
+            
+            let p1 = (v1 / total) * 100;
+            let p2 = (v2 / total) * 100;
+
+            if (p1 === 0 && p2 > 0) { p1 = 2; p2 = 98; }
+            else if (p2 === 0 && p1 > 0) { p2 = 2; p1 = 98; }
+            
+            return { pct1: p1, pct2: p2 };
+        }
+
+        buildTable();
+    </script>
+</body>
+</html>
